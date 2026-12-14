@@ -1,181 +1,482 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نموذج تسجيل البيانات</title>
-    <style>
-        :root {
-            --bg: #ffffff;
-            --surface: #f8fafc;
-            --border: #e2e8f0;
-            --text: #0f172a;
-            --muted: #64748b;
-            --primary: #111827;
-            --primary-hover: #374151;
-        }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-        .card {
-            width: 100%;
-            max-width: 440px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-        }
-        h1 { font-size: 1.4rem; margin: 0 0 8px; font-weight: 700; }
-        p { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
-        .form-group { margin-bottom: 16px; }
-        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-        input {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            background: var(--surface);
-            transition: border-color 0.2s, background 0.2s;
-        }
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: #fff;
-        }
-        button {
-            width: 100%;
-            padding: 13px;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 8px;
-            transition: background 0.2s;
-        }
-        button:hover { background: var(--primary-hover); }
-        button:disabled { opacity: 0.6; cursor: not-allowed; }
-        .status {
-            margin-top: 16px;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            display: none;
-            text-align: center;
-        }
-        .status.success { background: #ecfdf5; color: #065f46; display: block; }
-        .status.error { background: #fef2f2; color: #991b1b; display: block; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج تسجيل البيانات</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --input-bg: #f9fafb;
+      --accent: #111827;
+      --accent-hover: #1f2937;
+      --ring: rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
+    }
+
+    .header {
+      margin-bottom: 28px;
+      text-align: right;
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #374151;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .field input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      text-align: center;
+      display: none;
+    }
+
+    .alert.success {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* الزر المخفي الصغير جداً في الزاوية السفلية اليسرى */
+    .secret-trigger {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: default;
+      opacity: 0.05;
+      padding: 0;
+    }
+
+    /* نافذة الإعدادات المخفية (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .modal p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      background: var(--input-bg);
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .share-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #f3f4f6;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .share-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .share-box code {
+      display: block;
+      font-size: 0.78rem;
+      word-break: break-all;
+      color: var(--text);
+      direction: ltr;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 8px;
+      background: #e5e7eb;
+      color: var(--text);
+      border: none;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
 </head>
 <body>
 
-<div class="card">
-    <h1>تسجيل البيانات</h1>
-    <p>يرجى تعبئة الحقول التالية بدقة لإتمام التسجيل.</p>
+  <div class="container">
+    <div class="header">
+      <h1>تسجيل البيانات</h1>
+      <p>يرجى إدخال بياناتك بدقة لإتمام عملية التسجيل.</p>
+    </div>
 
-    <form id="registerForm">
-        <div class="form-group">
-            <label for="fullName">الاسم الكامل</label>
-            <input type="text" id="fullName" required placeholder="أدخل الاسم الثلاثي">
-        </div>
+    <form id="registrationForm">
+      <div class="field">
+        <label for="fullName">الاسم الكامل</label>
+        <input type="text" id="fullName" required placeholder="أدخل الاسم الكامل" />
+      </div>
 
-        <div class="form-group">
-            <label for="email">البريد الإلكتروني</label>
-            <input type="email" id="email" required placeholder="name@example.com" dir="ltr">
-        </div>
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" required placeholder="name@example.com" dir="ltr" />
+      </div>
 
-        <div class="form-group">
-            <label for="nationalId">رقم الهوية</label>
-            <input type="text" id="nationalId" required pattern="[0-9]{10}" maxlength="10" placeholder="10 أرقام" dir="ltr">
-        </div>
+      <div class="field">
+        <label for="nationalId">رقم الهوية</label>
+        <input type="text" id="nationalId" required pattern="[0-9]{10}" maxlength="10" placeholder="10 أرقام" dir="ltr" />
+      </div>
 
-        <div class="form-group">
-            <label for="age">العمر</label>
-            <input type="number" id="age" required min="1" max="120" placeholder="مثال: 25">
-        </div>
+      <div class="field">
+        <label for="birthDate">تاريخ الميلاد</label>
+        <input type="date" id="birthDate" required dir="ltr" />
+      </div>
 
-        <button type="submit" id="submitBtn">إرسال البيانات</button>
+      <button type="submit" class="btn-submit" id="submitBtn">إرسال البيانات</button>
     </form>
 
-    <div id="statusMsg" class="status"></div>
-</div>
+    <div id="statusAlert" class="alert"></div>
 
-<script>
-    // استخراج رابط الويب هوك المشفر من الرابط أو من التخزين المحلي
-    function getWebhookUrl() {
-        const params = new URLSearchParams(window.location.search);
-        const encoded = params.get('cfg');
-        if (encoded) {
-            try {
-                return atob(encoded);
-            } catch (e) {
-                return null;
-            }
-        }
-        return localStorage.getItem('n8n_webhook_url');
+    <!-- الزر المخفي الصغير جداً (3 ضغطات) -->
+    <button type="button" class="secret-trigger" id="secretBtn" aria-label="إعدادات"></button>
+  </div>
+
+  <!-- نافذة الرمز السري وربط الويب هوك -->
+  <div class="modal-backdrop" id="secretModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">التحقق من الهوية</h2>
+        <button type="button" class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <!-- المرحلة 1: إدخال الرمز السري -->
+      <div id="pinStep">
+        <p>أدخل الرمز السري للوصول إلى إعدادات الربط.</p>
+        <input type="password" id="pinInput" placeholder="••••" dir="ltr" />
+        <button type="button" class="modal-btn" onclick="verifyPin()">تأكيد</button>
+      </div>
+
+      <!-- المرحلة 2: إدخال الويب هوك وتوليد الرابط -->
+      <div id="webhookStep" class="hidden">
+        <p>الصق رابط n8n Webhook لحفظه أو توليد رابط جاهز للمستخدمين.</p>
+        <input type="url" id="webhookInput" placeholder="https://your-n8n.app/webhook/..." dir="ltr" />
+        <button type="button" class="modal-btn" onclick="saveWebhook()">حفظ وتوليد رابط المشاركة</button>
+
+        <div class="share-box" id="shareBox">
+          <span>رابط التسجيل الجاهز للمشاركة مع المستخدمين:</span>
+          <code id="shareUrlText"></code>
+          <button type="button" class="copy-btn" onclick="copyShareUrl()">نسخ الرابط</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // غيّر هذا الرمز السري إلى الرمز الذي يناسبك
+    const ADMIN_PIN = "2026";
+
+    // منطق الزر المخفي (3 ضغطات متتالية خلال ثانيتين)
+    let clickCount = 0;
+    let clickTimer = null;
+    const secretBtn = document.getElementById("secretBtn");
+    const secretModal = document.getElementById("secretModal");
+
+    secretBtn.addEventListener("click", () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+
+      if (clickCount === 3) {
+        clickCount = 0;
+        openModal();
+      } else {
+        clickTimer = setTimeout(() => {
+          clickCount = 0;
+        }, 1500);
+      }
+    });
+
+    function openModal() {
+      document.getElementById("pinStep").classList.remove("hidden");
+      document.getElementById("webhookStep").classList.add("hidden");
+      document.getElementById("modalTitle").textContent = "التحقق من الهوية";
+      document.getElementById("pinInput").value = "";
+      secretModal.classList.add("active");
     }
 
-    const form = document.getElementById('registerForm');
-    const statusMsg = document.getElementById('statusMsg');
-    const submitBtn = document.getElementById('submitBtn');
+    function closeModal() {
+      secretModal.classList.remove("active");
+    }
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const webhookUrl = getWebhookUrl();
+    function verifyPin() {
+      const entered = document.getElementById("pinInput").value;
+      if (entered === ADMIN_PIN) {
+        document.getElementById("pinStep").classList.add("hidden");
+        document.getElementById("webhookStep").classList.remove("hidden");
+        document.getElementById("modalTitle").textContent = "ربط n8n Webhook";
 
-        if (!webhookUrl) {
-            statusMsg.className = 'status error';
-            statusMsg.textContent = 'خطأ: النموذج غير مربوط بـ Webhook صالح.';
-            return;
-        }
+        const current = getWebhookUrl();
+        if (current) document.getElementById("webhookInput").value = current;
+      } else {
+        alert("الرمز السري غير صحيح.");
+      }
+    }
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'جاري الإرسال...';
-        statusMsg.style.display = 'none';
+    function saveWebhook() {
+      const url = document.getElementById("webhookInput").value.trim();
+      if (!url) {
+        alert("يرجى إدخال رابط Webhook صحيح.");
+        return;
+      }
 
-        const payload = {
-            name: document.getElementById('fullName').value.trim(),
-            email: document.getElementById('email').value.trim(),
-            national_id: document.getElementById('nationalId').value.trim(),
-            age: Number(document.getElementById('age').value),
-            submitted_at: new Date().toISOString()
-        };
+      // حفظ في المتصفح الحالي
+      localStorage.setItem("n8n_webhook_url", url);
 
+      // توليد رابط مشاركة يحمل الإعدادات لأي مستخدم آخر
+      const encoded = btoa(unescape(encodeURIComponent(url)));
+      const cleanBase = window.location.origin + window.location.pathname;
+      const shareUrl = `${cleanBase}?w=${encoded}`;
+
+      document.getElementById("shareUrlText").textContent = shareUrl;
+      document.getElementById("shareBox").style.display = "block";
+    }
+
+    function copyShareUrl() {
+      const text = document.getElementById("shareUrlText").textContent;
+      navigator.clipboard.writeText(text);
+      alert("تم نسخ الرابط بنجاح!");
+    }
+
+    function getWebhookUrl() {
+      const w = new URLSearchParams(window.location.search).get("w");
+      if (w) {
         try {
-            const response = await fetch(webhookUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            if (response.ok) {
-                statusMsg.className = 'status success';
-                statusMsg.textContent = 'تم إرسال بياناتك بنجاح!';
-                form.reset();
-            } else {
-                throw new Error('فشل الاتصال بالخادم');
-            }
-        } catch (err) {
-            statusMsg.className = 'status error';
-            statusMsg.textContent = 'حدث خطأ أثناء الإرسال، تأكد من تفعيل الـ Webhook في n8n.';
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'إرسال البيانات';
+          return decodeURIComponent(escape(atob(w)));
+        } catch (_) {
+          return null;
         }
-    });
-</script>
+      }
+      return localStorage.getItem("n8n_webhook_url");
+    }
 
+    // إرسال بيانات النموذج إلى n8n
+    const form = document.getElementById("registrationForm");
+    const statusAlert = document.getElementById("statusAlert");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const webhookUrl = getWebhookUrl();
+
+      if (!webhookUrl) {
+        statusAlert.className = "alert error";
+        statusAlert.textContent = "النموذج غير مربوط بـ Webhook حالياً.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+      statusAlert.style.display = "none";
+
+      const payload = {
+        name: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        national_id: document.getElementById("nationalId").value.trim(),
+        birth_date: document.getElementById("birthDate").value,
+        submitted_at: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error();
+
+        statusAlert.className = "alert success";
+        statusAlert.textContent = "تم تسجيل وإرسال بياناتك بنجاح!";
+        form.reset();
+      } catch (_) {
+        statusAlert.className = "alert error";
+        statusAlert.textContent = "حدث خطأ أثناء الإرسال، تأكد من تفعيل الـ Webhook في n8n.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال البيانات";
+      }
+    });
+  </script>
 </body>
 </html>
