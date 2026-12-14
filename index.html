@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تسجيل البيانات | بوابة التسجيل</title>
+  <title>لوحة الإدارة | بوابة التسجيل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,8 +27,7 @@
       --warn-ink: #92400e;
       --err-bg: #fef2f2;
       --err-ink: #991b1b;
-      --err-line: #fecaca;
-      --radius: 14px;
+      --radius: 12px;
     }
 
     * {
@@ -43,78 +42,34 @@
       color: var(--ink);
       font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* شاشة تسجيل الدخول */
+    .login-screen {
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    button, input {
-      font-family: inherit;
-    }
-
-    /* شريط علوي موحد يربط الصفحتين معاً */
-    .topbar {
+    .login-topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--line);
       padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
     }
 
-    .topbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .topbar-brand strong {
+    .login-topbar strong {
       font-size: 16px;
-      font-weight: 700;
       color: var(--brand);
     }
 
-    .topbar-brand span {
-      font-size: 12.5px;
-      color: var(--subtle);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .conn-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      background: var(--surface-alt);
-      color: var(--muted);
-    }
-
-    .conn-pill.ok {
-      background: var(--ok-bg);
-      color: var(--ok-ink);
-      border-color: var(--ok-line);
-    }
-
-    .conn-pill.warn {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border-color: #fde68a;
-    }
-
-    .nav-link {
+    .top-link {
       padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid var(--line);
@@ -123,53 +78,50 @@
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .nav-link:hover {
+    .top-link:hover {
       background: var(--surface-alt);
       border-color: var(--brand);
     }
 
-    /* منطقة المحتوى الرئيسية بنفس تصميم بطاقة الدخول في admin.html */
-    .main-wrap {
+    .login-center {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 32px 16px;
+      padding: 24px 16px;
     }
 
-    .portal-card {
+    .login-card {
       width: 100%;
-      max-width: 480px;
+      max-width: 440px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: 14px;
       padding: 32px 28px;
     }
 
-    .card-head {
+    .login-head {
       text-align: center;
       margin-bottom: 24px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--line);
     }
 
-    .kicker {
+    .login-kicker {
       font-size: 12px;
       font-weight: 600;
       color: var(--accent);
       margin-bottom: 4px;
     }
 
-    .card-head h1 {
+    .login-head h1 {
       font-size: 21px;
       font-weight: 700;
-      color: var(--ink);
     }
 
-    .card-head p {
+    .login-head p {
       font-size: 13.5px;
       color: var(--muted);
       margin-top: 3px;
@@ -179,21 +131,14 @@
       margin-bottom: 15px;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
     .field label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      color: var(--ink);
       margin-bottom: 6px;
     }
 
-    .field input {
+    .field input, .field select {
       width: 100%;
       height: 42px;
       padding: 0 12px;
@@ -203,24 +148,18 @@
       color: var(--ink);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease;
     }
 
-    .field input:hover {
-      border-color: #a1a1aa;
-    }
-
-    .field input:focus {
+    .field input:focus, .field select:focus {
       border-color: var(--brand);
-      background: var(--surface-alt);
     }
 
     .btn-primary {
       width: 100%;
       height: 44px;
-      margin-top: 8px;
       background: var(--brand);
-      color: #ffffff;
+      color: #fff;
       border: none;
       border-radius: 8px;
       font-size: 14px;
@@ -229,126 +168,140 @@
       transition: background-color 0.15s ease;
     }
 
-    .btn-primary:hover:not(:disabled) {
+    .btn-primary:hover {
       background: var(--brand-hover);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .alert-box {
+    .login-error {
       display: none;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 10px 12px;
       border-radius: 8px;
       background: var(--err-bg);
       color: var(--err-ink);
-      border: 1px solid var(--err-line);
       font-size: 13px;
       text-align: center;
     }
 
-    /* شاشة نجاح التسجيل بنفس أسلوب البطاقات والجداول في admin.html */
-    .done-view {
+    /* هيكل الداشبورد */
+    .app-shell {
       display: none;
+      min-height: 100vh;
     }
 
-    .done-banner {
+    .sidebar {
+      width: 250px;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand-box {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-box h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .brand-box p {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .admin-profile {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-line);
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
       border-radius: 10px;
       margin-bottom: 18px;
     }
 
-    .done-check {
-      width: 26px;
-      height: 26px;
+    .admin-profile img {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--ok-ink);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: #e2e8f0;
       flex-shrink: 0;
     }
 
-    .done-banner h2 {
-      font-size: 15.5px;
+    .admin-profile strong {
+      display: block;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--ok-ink);
     }
 
-    .done-banner p {
-      font-size: 12.5px;
-      color: var(--ok-ink);
-      opacity: 0.9;
+    .admin-profile span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--subtle);
     }
 
-    .summary-box {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-
-    .summary-row {
+    .nav-list {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 11px 14px;
-      font-size: 13.5px;
-      border-bottom: 1px solid var(--line);
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .summary-row:last-child {
-      border-bottom: none;
-    }
-
-    .summary-row:hover {
-      background: var(--surface-alt);
-    }
-
-    .s-label {
+    .nav-btn {
+      width: 100%;
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--muted);
-      font-weight: 500;
-    }
-
-    .s-val {
-      color: var(--ink);
+      font-size: 13.5px;
       font-weight: 600;
-      text-align: left;
-      word-break: break-word;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .done-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 18px;
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .btn-outline {
-      height: 42px;
+      width: 100%;
+      padding: 9px 12px;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      text-align: center;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
       transition: background-color 0.15s ease;
     }
 
@@ -356,131 +309,716 @@
       background: var(--surface-alt);
     }
 
-    @media (max-width: 540px) {
-      .topbar {
-        padding: 12px 16px;
-        flex-wrap: wrap;
+    .main-area {
+      flex: 1;
+      padding: 28px 32px;
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .mobile-bar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .page-header p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .status-pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: var(--ok-line);
+    }
+
+    .status-pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: #fde68a;
+    }
+
+    /* بطاقات الإحصائيات */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 4px;
+    }
+
+    /* الرسوم البيانية */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .card-head span {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: 170px;
+      display: block;
+    }
+
+    /* شريط البحث والفلترة */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    .filter-bar .field {
+      margin-bottom: 0;
+    }
+
+    /* الجدول */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 600;
+      text-align: right;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--surface-alt);
+    }
+
+    .person-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .person-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .person-sub {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-active {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .badge-pending {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      background: var(--surface-alt);
+    }
+
+    /* بطاقات الاختصار السفلية */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      text-align: right;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .quick-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-2px);
+    }
+
+    .quick-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .quick-card p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .save-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--ok-line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* نافذة التفاصيل */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .modal-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    .modal-row:last-of-type {
+      border-bottom: none;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .portal-card {
-        padding: 24px 18px;
-      }
-      .row-2, .done-actions {
+      .charts-grid, .quick-grid {
         grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        flex-direction: column;
+      }
+      .sidebar {
+        display: none;
+        width: 100%;
+        border-left: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .sidebar.open {
+        display: flex;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .main-area {
+        padding: 20px 16px;
       }
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <div>
-        <strong>بوابة التسجيل</strong>
-        <span> • نموذج الموظفين والمستخدمين</span>
-      </div>
+  <!-- شاشة دخول المسؤول -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-topbar">
+      <strong>لوحة الإدارة • بوابة التسجيل</strong>
+      <a href="./index.html" class="top-link">العودة لصفحة التسجيل</a>
     </div>
-    <div class="topbar-actions">
-      <span class="conn-pill" id="connPill">جاري التحقق...</span>
-      <a href="./admin.html" class="nav-link">لوحة الإدارة</a>
-    </div>
-  </header>
 
-  <main class="main-wrap">
-    <div class="portal-card">
-      <div id="formBox">
-        <div class="card-head">
-          <div class="kicker">بوابة التسجيل والمتابعة</div>
-          <h1>تسجيل البيانات</h1>
-          <p>أدخل بياناتك لإتمام التسجيل وإرسالها إلى السجل</p>
+    <div class="login-center">
+      <div class="login-card">
+        <div class="login-head">
+          <div class="login-kicker">بوابة الإدارة والمتابعة</div>
+          <h1>تسجيل دخول المسؤول</h1>
+          <p>أدخل بيانات الإدارة للوصول إلى لوحة المتابعة</p>
         </div>
-
-        <form id="regForm">
+        <form id="adminLoginForm">
           <div class="field">
-            <label for="fullName">الاسم الكامل</label>
-            <input type="text" id="fullName" placeholder="الاسم الثلاثي" required autocomplete="name">
+            <label for="adminEmail">البريد الإلكتروني</label>
+            <input type="email" id="adminEmail" dir="ltr" value="admin@portal.local" required>
           </div>
-
           <div class="field">
-            <label for="email">البريد الإلكتروني</label>
-            <input type="email" id="email" dir="ltr" placeholder="name@example.com" required autocomplete="email">
+            <label for="adminPass">كلمة المرور</label>
+            <input type="password" id="adminPass" dir="ltr" value="Admin@1234" required>
           </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="nationalId">رقم الهوية</label>
-              <input
-                type="text"
-                id="nationalId"
-                dir="ltr"
-                placeholder="10 أرقام"
-                pattern="\d{10}"
-                maxlength="10"
-                title="أدخل رقم هوية مكوناً من 10 أرقام"
-                required
-                inputmode="numeric"
-              >
-            </div>
-
-            <div class="field">
-              <label for="dob">تاريخ الميلاد</label>
-              <input type="date" id="dob" dir="ltr" required>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-primary" id="submitBtn">إرسال البيانات</button>
-          <div class="alert-box" id="alertBox" role="alert"></div>
+          <button type="submit" class="btn-primary">دخول إلى اللوحة</button>
+          <div class="login-error" id="loginError">بيانات الدخول غير صحيحة.</div>
         </form>
       </div>
+    </div>
+  </div>
 
-      <div id="doneBox" class="done-view">
-        <div class="done-banner">
-          <span class="done-check" aria-hidden="true">✓</span>
-          <div>
-            <h2>تم تسجيلك بنجاح</h2>
-            <p>تم حفظ بياناتك وإضافتها إلى سجل المتابعة.</p>
+  <!-- الداشبورد -->
+  <div class="app-shell" id="appShell">
+    <div class="mobile-bar">
+      <strong>لوحة الإدارة</strong>
+      <button type="button" class="btn-sm" onclick="toggleMobileMenu()">القائمة</button>
+    </div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <h2>لوحة الإدارة</h2>
+        <p>متابعة المسجلين والربط</p>
+      </div>
+
+      <div class="admin-profile">
+        <img id="adminAvatar" alt="صورة المسؤول">
+        <div>
+          <strong>المسؤول العام</strong>
+          <span id="sidebarEmail">admin@portal.local</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
+          <span>نظرة عامة</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="registrants" onclick="switchTab('registrants')">
+          <span>سجل المسجلين</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="webhook" onclick="switchTab('webhook')">
+          <span>إعدادات الربط (Webhook)</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="./index.html" class="btn-outline">فتح صفحة التسجيل</a>
+        <button type="button" class="btn-outline" onclick="logoutAdmin()">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="page-header">
+        <div>
+          <h1 id="pageTitle">نظرة عامة</h1>
+          <p id="pageSubtitle">ملخص نشاط التسجيل وحالة الربط مع n8n و Google Sheets</p>
+        </div>
+        <div class="status-pill" id="webhookStatusBadge">جاري فحص الربط...</div>
+      </div>
+
+      <!-- تبويب 1: نظرة عامة -->
+      <section class="tab-section active" id="tab-overview">
+        <div class="kpi-grid">
+          <div class="card">
+            <div class="kpi-label">إجمالي المسجلين</div>
+            <div class="kpi-value" id="kpiTotal">5</div>
+            <div class="kpi-note">سجلات معتمدة في النظام</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">تسجيلات الأسبوع</div>
+            <div class="kpi-value">+18%</div>
+            <div class="kpi-note">مقارنة بالأسبوع الماضي</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">حالة بوابة الإرسال</div>
+            <div class="kpi-value" id="kpiWebhookState">غير مهيأ</div>
+            <div class="kpi-note">مزامنة تلقائية مع n8n</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">نسبة اكتمال البيانات</div>
+            <div class="kpi-value">100%</div>
+            <div class="kpi-note">الاسم، الإيميل، الهوية، الميلاد</div>
           </div>
         </div>
 
-        <div class="summary-box" id="summaryList"></div>
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>مؤشر التسجيل اليومي</h3>
+              <span>آخر 7 أيام</span>
+            </div>
+            <div class="chart-box">
+              <svg viewBox="0 0 400 150" aria-label="رسم بياني للتسجيل اليومي">
+                <polyline fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                  points="20,115 80,90 140,98 200,58 260,66 320,34 380,25" />
+                <circle cx="20" cy="115" r="4" fill="#b45309" />
+                <circle cx="80" cy="90" r="4" fill="#b45309" />
+                <circle cx="140" cy="98" r="4" fill="#b45309" />
+                <circle cx="200" cy="58" r="4" fill="#b45309" />
+                <circle cx="260" cy="66" r="4" fill="#b45309" />
+                <circle cx="320" cy="34" r="4" fill="#b45309" />
+                <circle cx="380" cy="25" r="4" fill="#b45309" />
+              </svg>
+            </div>
+          </div>
 
-        <div class="done-actions">
-          <button type="button" class="btn-outline" onclick="resetForm()">تسجيل جديد</button>
-          <a href="./admin.html" class="btn-outline">عرض في لوحة الإدارة</a>
+          <div class="card">
+            <div class="card-head">
+              <h3>توزيع حالات المراجعة</h3>
+              <span>ملخص سريع</span>
+            </div>
+            <div class="chart-box">
+              <svg viewBox="0 0 400 150" aria-label="أعمدة المراجعة">
+                <rect x="45" y="30" width="52" height="100" rx="6" fill="#1e293b" />
+                <rect x="145" y="55" width="52" height="75" rx="6" fill="#475569" />
+                <rect x="245" y="80" width="52" height="50" rx="6" fill="#b45309" />
+                <rect x="330" y="95" width="40" height="35" rx="6" fill="#94a3b8" />
+              </svg>
+            </div>
+          </div>
         </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>أحدث المسجلين</h3>
+            <button type="button" class="btn-sm" onclick="switchTab('registrants')">عرض الكل</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المسجّل</th>
+                  <th>رقم الهوية</th>
+                  <th>تاريخ الميلاد</th>
+                  <th>الحالة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="recentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button type="button" class="quick-card" onclick="switchTab('registrants')">
+            <h4>إدارة المسجلين</h4>
+            <p>البحث في الأسماء وفرز السجلات ومعاينة البيانات</p>
+          </button>
+          <button type="button" class="quick-card" onclick="switchTab('webhook')">
+            <h4>ضبط رابط Webhook</h4>
+            <p>تحديث رابط n8n Production المرتبط بصفحة التسجيل</p>
+          </button>
+          <a href="./index.html" class="quick-card" style="text-decoration:none;color:inherit;">
+            <h4>فتح نموذج التسجيل</h4>
+            <p>الانتقال إلى صفحة تسجيل الموظفين والمستخدمين</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- تبويب 2: سجل المسجلين -->
+      <section class="tab-section" id="tab-registrants">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="filter-bar">
+            <div class="field">
+              <label for="searchInput">بحث بالاسم أو البريد</label>
+              <input type="text" id="searchInput" placeholder="اكتب للبحث..." oninput="renderTables()">
+            </div>
+            <div class="field">
+              <label for="statusFilter">الحالة</label>
+              <select id="statusFilter" onchange="renderTables()">
+                <option value="">الكل</option>
+                <option value="ACTIVE">معتمد</option>
+                <option value="PENDING">قيد المراجعة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sortOrder">الترتيب</label>
+              <select id="sortOrder" onchange="renderTables()">
+                <option value="desc">الأحدث أولاً</option>
+                <option value="asc">الأقدم أولاً</option>
+              </select>
+            </div>
+            <button type="button" class="btn-primary" style="height:42px;padding:0 18px;" onclick="renderTables()">تطبيق</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المسجّل</th>
+                <th>رقم الهوية</th>
+                <th>تاريخ الميلاد</th>
+                <th>تاريخ التسجيل</th>
+                <th>الحالة</th>
+                <th>تفاصيل</th>
+              </tr>
+            </thead>
+            <tbody id="fullTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- تبويب 3: إعدادات الربط -->
+      <section class="tab-section" id="tab-webhook">
+        <div class="card" style="max-width:620px;">
+          <div class="card-head">
+            <h3>رابط n8n Production Webhook</h3>
+            <span>مرتبط مباشرة بصفحة index.html</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">
+            عند حفظ الرابط هنا، يتم تخزينه على نفس النطاق ليستخدمه نموذج التسجيل فوراً عند إرسال البيانات إلى Google Sheets.
+          </p>
+          <form id="webhookSettingsForm">
+            <div class="field">
+              <label for="webhookUrlInput">رابط الويب هوك (Production URL)</label>
+              <input type="url" id="webhookUrlInput" dir="ltr" placeholder="https://your-n8n-instance/webhook/register-user" required>
+            </div>
+            <button type="submit" class="btn-primary">حفظ الرابط</button>
+            <div class="save-msg" id="webhookSaveMsg">تم حفظ رابط الويب هوك بنجاح وتفعيله لنموذج التسجيل.</div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة معاينة بيانات الشخص -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3>بيانات المسجّل</h3>
+        <button type="button" class="btn-sm" onclick="closeModal()">إغلاق</button>
       </div>
+      <div id="modalBody"></div>
     </div>
-  </main>
+  </div>
 
   <script>
-    // مفاتيح الربط المشتركة بين index.html و admin.html على نفس النطاق
+    const ADMIN_CREDENTIALS = {
+      email: "admin@portal.local",
+      password: "Admin@1234"
+    };
+
     const STORAGE_KEY = "n8n_register_webhook_url";
     const REGISTRANTS_KEY = "portal_registrants_list";
-    const FALLBACK_WEBHOOK_URL = "";
+    const SESSION_KEY = "portal_admin_logged_in";
 
-    function getWebhookUrl() {
-      return (localStorage.getItem(STORAGE_KEY) || FALLBACK_WEBHOOK_URL || "").trim();
+    const AVATAR_PALETTES = [
+      ["#e0e7ff", "#1e293b", "#111827"],
+      ["#fef3c7", "#b45309", "#292524"],
+      ["#dcfce7", "#166534", "#1f2937"],
+      ["#fce7f3", "#9d174d", "#18181b"],
+      ["#e0f2fe", "#0369a1", "#0f172a"]
+    ];
+
+    function makeCartoonAvatar(seed) {
+      const palette = AVATAR_PALETTES[Math.abs(Number(seed) || 0) % AVATAR_PALETTES.length];
+      const [bgColor, shirtColor, hairColor] = palette;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+          <rect width="80" height="80" rx="40" fill="${bgColor}"/>
+          <path d="M16 76c3-15 14-22 24-22s21 7 24 22" fill="${shirtColor}"/>
+          <circle cx="40" cy="34" r="15" fill="#f5cfa0"/>
+          <path d="M25 32c0-10 7-17 15-17s15 7 15 17c-3-5-8-7-15-7s-12 2-15 7z" fill="${hairColor}"/>
+          <circle cx="35" cy="34" r="1.8" fill="#1e293b"/>
+          <circle cx="45" cy="34" r="1.8" fill="#1e293b"/>
+          <path d="M35 41c2.5 2.5 7.5 2.5 10 0" stroke="#9a3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    function updateConnectionBadge() {
-      const pill = document.getElementById("connPill");
-      if (getWebhookUrl()) {
-        pill.textContent = "الربط مفعّل";
-        pill.className = "conn-pill ok";
-      } else {
-        pill.textContent = "غير مربوط بعد";
-        pill.className = "conn-pill warn";
+    const DEFAULT_REGISTRANTS = [
+      {
+        id: 1,
+        fullName: "هيثم العلي",
+        email: "haitham.ali@company.sa",
+        nationalId: "1084521934",
+        dob: "1996-05-14",
+        createdAt: "2026-12-14",
+        status: "ACTIVE"
+      },
+      {
+        id: 2,
+        fullName: "سارة المنصور",
+        email: "sara.mansour@company.sa",
+        nationalId: "1092348712",
+        dob: "1998-09-22",
+        createdAt: "2026-12-13",
+        status: "ACTIVE"
+      },
+      {
+        id: 3,
+        fullName: "عبدالله القحطاني",
+        email: "a.alqahtani@company.sa",
+        nationalId: "1076512398",
+        dob: "1994-02-08",
+        createdAt: "2026-12-12",
+        status: "PENDING"
+      },
+      {
+        id: 4,
+        fullName: "نورة الشهري",
+        email: "noura.alshehri@company.sa",
+        nationalId: "1103948120",
+        dob: "1999-11-30",
+        createdAt: "2026-12-11",
+        status: "ACTIVE"
+      },
+      {
+        id: 5,
+        fullName: "خالد الغامدي",
+        email: "khaled.ghamdi@company.sa",
+        nationalId: "1065432190",
+        dob: "1993-07-19",
+        createdAt: "2026-12-10",
+        status: "ACTIVE"
       }
+    ];
+
+    function getAllRegistrants() {
+      let localEntries = [];
+      try {
+        localEntries = JSON.parse(localStorage.getItem(REGISTRANTS_KEY) || "[]");
+      } catch (e) {
+        localEntries = [];
+      }
+      return [...localEntries, ...DEFAULT_REGISTRANTS].map((item, idx) => ({
+        ...item,
+        avatar: makeCartoonAvatar(item.id || idx)
+      }));
     }
 
-    function maskId(val) {
-      const s = String(val || "").trim();
-      if (s.length <= 4) return "••••••••••";
-      return s.slice(0, 2) + "••••••" + s.slice(-2);
+    function maskId(id) {
+      const s = String(id || "");
+      return s.length > 4 ? s.slice(0, 2) + "••••••" + s.slice(-2) : "••••••••••";
     }
 
     function esc(str) {
-      return String(str)
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -488,108 +1026,178 @@
         .replace(/'/g, "&#039;");
     }
 
-    function saveRegistrantLocally(entry) {
-      try {
-        const existing = JSON.parse(localStorage.getItem(REGISTRANTS_KEY) || "[]");
-        existing.unshift(entry);
-        localStorage.setItem(REGISTRANTS_KEY, JSON.stringify(existing));
-      } catch (e) {
-        // تجاهل في حال امتلاء التخزين
+    function updateWebhookBadge() {
+      const url = localStorage.getItem(STORAGE_KEY) || "";
+      const badge = document.getElementById("webhookStatusBadge");
+      const kpiState = document.getElementById("kpiWebhookState");
+      const input = document.getElementById("webhookUrlInput");
+
+      if (url) {
+        badge.textContent = "الربط مفعّل مع n8n";
+        badge.className = "status-pill ok";
+        kpiState.textContent = "متصل";
+        input.value = url;
+      } else {
+        badge.textContent = "بانتظار رابط Webhook";
+        badge.className = "status-pill warn";
+        kpiState.textContent = "غير مهيأ";
       }
     }
 
-    const regForm = document.getElementById("regForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const alertBox = document.getElementById("alertBox");
-    const formBox = document.getElementById("formBox");
-    const doneBox = document.getElementById("doneBox");
-    const summaryList = document.getElementById("summaryList");
+    function renderTables() {
+      const all = getAllRegistrants();
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const status = document.getElementById("statusFilter").value;
+      const sort = document.getElementById("sortOrder").value;
 
-    regForm.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      alertBox.style.display = "none";
+      const filtered = all
+        .filter(item => {
+          const matchText = !query || item.fullName.toLowerCase().includes(query) || item.email.toLowerCase().includes(query);
+          const matchStatus = !status || item.status === status;
+          return matchText && matchStatus;
+        })
+        .sort((a, b) => sort === "asc" ? a.id - b.id : b.id - a.id);
 
-      const url = getWebhookUrl();
-      if (!url) {
-        alertBox.innerHTML = 'خدمة الإرسال غير مهيأة حالياً. افتح <a href="./admin.html" style="color:inherit;text-decoration:underline;">لوحة الإدارة</a> لإضافة رابط Webhook.';
-        alertBox.style.display = "block";
-        return;
-      }
+      document.getElementById("kpiTotal").textContent = all.length;
 
-      const now = new Date();
-      const createdAt = now.toISOString().slice(0, 10);
+      const recentHtml = all.slice(0, 5).map(item => `
+        <tr>
+          <td>
+            <div class="person-cell">
+              <img class="avatar-img" src="${item.avatar}" alt="">
+              <div>
+                <div class="person-name">${esc(item.fullName)}</div>
+                <div class="person-sub" dir="ltr">${esc(item.email)}</div>
+              </div>
+            </div>
+          </td>
+          <td dir="ltr">${maskId(item.nationalId)}</td>
+          <td dir="ltr">${esc(item.dob)}</td>
+          <td><span class="badge ${item.status === 'ACTIVE' ? 'badge-active' : 'badge-pending'}">${item.status === 'ACTIVE' ? 'معتمد' : 'قيد المراجعة'}</span></td>
+          <td><button type="button" class="btn-sm" onclick="openModal(${item.id})">عرض</button></td>
+        </tr>
+      `).join("");
 
-      const payload = {
-        fullName: document.getElementById("fullName").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        nationalId: document.getElementById("nationalId").value.trim(),
-        dob: document.getElementById("dob").value
+      const fullHtml = filtered.map(item => `
+        <tr>
+          <td>
+            <div class="person-cell">
+              <img class="avatar-img" src="${item.avatar}" alt="">
+              <div>
+                <div class="person-name">${esc(item.fullName)}</div>
+                <div class="person-sub" dir="ltr">${esc(item.email)}</div>
+              </div>
+            </div>
+          </td>
+          <td dir="ltr">${maskId(item.nationalId)}</td>
+          <td dir="ltr">${esc(item.dob)}</td>
+          <td dir="ltr">${esc(item.createdAt)}</td>
+          <td><span class="badge ${item.status === 'ACTIVE' ? 'badge-active' : 'badge-pending'}">${item.status === 'ACTIVE' ? 'معتمد' : 'قيد المراجعة'}</span></td>
+          <td><button type="button" class="btn-sm" onclick="openModal(${item.id})">عرض</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("recentTableBody").innerHTML = recentHtml;
+      document.getElementById("fullTableBody").innerHTML = fullHtml || `<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد نتائج مطابقة</td></tr>`;
+    }
+
+    function openModal(id) {
+      const item = getAllRegistrants().find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("modalBody").innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <img class="avatar-img" style="width:48px;height:48px;" src="${item.avatar}" alt="">
+          <div>
+            <strong>${esc(item.fullName)}</strong>
+            <div class="person-sub" dir="ltr">${esc(item.email)}</div>
+          </div>
+        </div>
+        <div class="modal-row"><span>رقم الهوية</span><strong dir="ltr">${maskId(item.nationalId)}</strong></div>
+        <div class="modal-row"><span>تاريخ الميلاد</span><strong dir="ltr">${esc(item.dob)}</strong></div>
+        <div class="modal-row"><span>تاريخ التسجيل</span><strong dir="ltr">${esc(item.createdAt)}</strong></div>
+        <div class="modal-row"><span>الحالة</span><strong>${item.status === 'ACTIVE' ? 'معتمد' : 'قيد المراجعة'}</strong></div>
+      `;
+      document.getElementById("detailModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").style.display = "none";
+    }
+
+    function switchTab(tabName) {
+      const titles = {
+        overview: ["نظرة عامة", "ملخص نشاط التسجيل وحالة الربط مع n8n و Google Sheets"],
+        registrants: ["سجل المسجلين", "استعراض وبحث وفرز بيانات المسجلين"],
+        webhook: ["إعدادات الربط (Webhook)", "تهيئة رابط n8n Production الخاص بنموذج التسجيل"]
       };
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري الإرسال...";
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
 
-      try {
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
 
-        if (!res.ok) {
-          throw new Error("Bad status: " + res.status);
-        }
+      document.getElementById("pageTitle").textContent = titles[tabName][0];
+      document.getElementById("pageSubtitle").textContent = titles[tabName][1];
+      document.getElementById("sidebar").classList.remove("open");
+    }
 
-        // حفظ نسخة محلية لتظهر فوراً في جدول المسجلين داخل admin.html
-        saveRegistrantLocally({
-          id: Date.now(),
-          fullName: payload.fullName,
-          email: payload.email,
-          nationalId: payload.nationalId,
-          dob: payload.dob,
-          createdAt: createdAt,
-          status: "ACTIVE"
-        });
+    function toggleMobileMenu() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
 
-        summaryList.innerHTML = `
-          <div class="summary-row">
-            <span class="s-label">الاسم</span>
-            <span class="s-val">${esc(payload.fullName)}</span>
-          </div>
-          <div class="summary-row">
-            <span class="s-label">البريد الإلكتروني</span>
-            <span class="s-val" dir="ltr">${esc(payload.email)}</span>
-          </div>
-          <div class="summary-row">
-            <span class="s-label">رقم الهوية</span>
-            <span class="s-val" dir="ltr">${esc(maskId(payload.nationalId))}</span>
-          </div>
-          <div class="summary-row">
-            <span class="s-label">تاريخ الميلاد</span>
-            <span class="s-val" dir="ltr">${esc(payload.dob)}</span>
-          </div>
-        `;
+    function showDashboard(email) {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("appShell").style.display = "flex";
+      document.getElementById("sidebarEmail").textContent = email;
+      document.getElementById("adminAvatar").src = makeCartoonAvatar(0);
+      updateWebhookBadge();
+      renderTables();
+    }
 
-        formBox.style.display = "none";
-        doneBox.style.display = "block";
-      } catch (err) {
-        alertBox.textContent = "تعذر إرسال البيانات، تأكد من صحة رابط الويب هوك في لوحة الإدارة وأعد المحاولة.";
-        alertBox.style.display = "block";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "إرسال البيانات";
+    document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      const err = document.getElementById("loginError");
+
+      if (email === ADMIN_CREDENTIALS.email && pass === ADMIN_CREDENTIALS.password) {
+        err.style.display = "none";
+        sessionStorage.setItem(SESSION_KEY, email);
+        showDashboard(email);
+      } else {
+        err.style.display = "block";
       }
     });
 
-    function resetForm() {
-      regForm.reset();
-      alertBox.style.display = "none";
-      doneBox.style.display = "none";
-      formBox.style.display = "block";
+    function logoutAdmin() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("appShell").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
     }
 
-    updateConnectionBadge();
-    window.addEventListener("storage", updateConnectionBadge);
+    document.getElementById("webhookSettingsForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const url = document.getElementById("webhookUrlInput").value.trim();
+      if (!url) return;
+      localStorage.setItem(STORAGE_KEY, url);
+      updateWebhookBadge();
+      const msg = document.getElementById("webhookSaveMsg");
+      msg.style.display = "block";
+      setTimeout(() => { msg.style.display = "none"; }, 4000);
+    });
+
+    // تحديث فوري إذا تم تسجيل شخص جديد في تبويب آخر
+    window.addEventListener("storage", function () {
+      updateWebhookBadge();
+      renderTables();
+    });
+
+    const savedAdmin = sessionStorage.getItem(SESSION_KEY);
+    if (savedAdmin) {
+      showDashboard(savedAdmin);
+    }
   </script>
 </body>
 </html>
