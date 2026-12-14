@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج تسجيل البيانات</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --primary: #111827;
+            --primary-hover: #374151;
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        h1 { font-size: 1.4rem; margin: 0 0 8px; font-weight: 700; }
+        p { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: var(--surface);
+            transition: border-color 0.2s, background 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        button:hover { background: var(--primary-hover); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .status {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            display: none;
+            text-align: center;
+        }
+        .status.success { background: #ecfdf5; color: #065f46; display: block; }
+        .status.error { background: #fef2f2; color: #991b1b; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>تسجيل البيانات</h1>
+    <p>يرجى تعبئة الحقول التالية بدقة لإتمام التسجيل.</p>
+
+    <form id="registerForm">
+        <div class="form-group">
+            <label for="fullName">الاسم الكامل</label>
+            <input type="text" id="fullName" required placeholder="أدخل الاسم الثلاثي">
+        </div>
+
+        <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input type="email" id="email" required placeholder="name@example.com" dir="ltr">
+        </div>
+
+        <div class="form-group">
+            <label for="nationalId">رقم الهوية</label>
+            <input type="text" id="nationalId" required pattern="[0-9]{10}" maxlength="10" placeholder="10 أرقام" dir="ltr">
+        </div>
+
+        <div class="form-group">
+            <label for="age">العمر</label>
+            <input type="number" id="age" required min="1" max="120" placeholder="مثال: 25">
+        </div>
+
+        <button type="submit" id="submitBtn">إرسال البيانات</button>
+    </form>
+
+    <div id="statusMsg" class="status"></div>
+</div>
+
+<script>
+    // استخراج رابط الويب هوك المشفر من الرابط أو من التخزين المحلي
+    function getWebhookUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const encoded = params.get('cfg');
+        if (encoded) {
+            try {
+                return atob(encoded);
+            } catch (e) {
+                return null;
+            }
+        }
+        return localStorage.getItem('n8n_webhook_url');
+    }
+
+    const form = document.getElementById('registerForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const webhookUrl = getWebhookUrl();
+
+        if (!webhookUrl) {
+            statusMsg.className = 'status error';
+            statusMsg.textContent = 'خطأ: النموذج غير مربوط بـ Webhook صالح.';
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري الإرسال...';
+        statusMsg.style.display = 'none';
+
+        const payload = {
+            name: document.getElementById('fullName').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            national_id: document.getElementById('nationalId').value.trim(),
+            age: Number(document.getElementById('age').value),
+            submitted_at: new Date().toISOString()
+        };
+
+        try {
+            const response = await fetch(webhookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (response.ok) {
+                statusMsg.className = 'status success';
+                statusMsg.textContent = 'تم إرسال بياناتك بنجاح!';
+                form.reset();
+            } else {
+                throw new Error('فشل الاتصال بالخادم');
+            }
+        } catch (err) {
+            statusMsg.className = 'status error';
+            statusMsg.textContent = 'حدث خطأ أثناء الإرسال، تأكد من تفعيل الـ Webhook في n8n.';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'إرسال البيانات';
+        }
+    });
+</script>
+
+</body>
+</html>
