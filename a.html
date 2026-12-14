@@ -3,222 +3,599 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نموذج تسجيل البيانات</title>
+  <title>بوابة تسجيل البيانات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f9fafb;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --input-bg: #f9fafb;
-      --accent: #111827;
-      --accent-hover: #1f2937;
-      --ring: rgba(17, 24, 39, 0.08);
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand: #0f172a;
+      --brand-hover: #1e293b;
+      --focus-ring: rgba(15, 23, 42, 0.08);
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #15803d;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #b91c1c;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 20px 50px -12px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(15, 23, 42, 0.03);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(15, 23, 42, 0.03), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(15, 23, 42, 0.025), transparent 45%),
+        var(--bg-page);
+      color: var(--text-primary);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 28px 18px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
+    .shell {
       width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 32px;
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
     }
 
-    .header {
-      margin-bottom: 28px;
-      text-align: right;
+    /* الشريط العلوي ومؤشر الخطوات */
+    .top-bar {
+      padding: 24px 32px 20px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .header h1 {
-      font-size: 1.45rem;
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .step-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text-secondary);
+      transition: all 0.25s ease;
+    }
+
+    .step-pill.active {
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .step-pill.done {
+      background: #dcfce7;
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    /* محتوى البطاقة */
+    .card-body {
+      padding: 32px;
+    }
+
+    .heading-block {
+      margin-bottom: 26px;
+    }
+
+    .heading-block h1 {
+      font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+      color: var(--text-primary);
       margin-bottom: 6px;
     }
 
-    .header p {
+    .heading-block p {
       font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
+      color: var(--text-secondary);
     }
 
-    .field {
-      margin-bottom: 18px;
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .field label {
-      display: block;
+    .input-group label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 7px;
-      color: #374151;
+      color: var(--text-primary);
+      margin-bottom: 8px;
     }
 
-    .field input {
+    .input-hint {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .input-group input {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: all 0.2s ease;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .field input:focus {
+    .input-group input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-group input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .input-group input:focus {
       outline: none;
-      background: #ffffff;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--ring);
+      background: var(--bg-card);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--focus-ring);
     }
 
-    .btn-submit {
+    .btn-primary {
       width: 100%;
-      padding: 13px;
       margin-top: 8px;
+      padding: 14px 20px;
+      font-family: inherit;
       font-size: 0.95rem;
       font-weight: 600;
       color: #ffffff;
-      background: var(--accent);
+      background: var(--brand);
       border: none;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
     }
 
-    .btn-submit:hover {
-      background: var(--accent-hover);
+    .btn-primary:hover {
+      background: var(--brand-hover);
     }
 
-    .btn-submit:active {
+    .btn-primary:active {
       transform: scale(0.99);
     }
 
-    .btn-submit:disabled {
-      opacity: 0.6;
+    .btn-primary:disabled {
+      opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .alert {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      text-align: center;
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
       display: none;
     }
 
-    .alert.success {
-      display: block;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
+    .btn-primary.loading .spinner {
+      display: inline-block;
     }
 
-    .alert.error {
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: none;
+      text-align: center;
+    }
+
+    .error-box.show {
       display: block;
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
+    }
+
+    /* شاشة تم تسجيلك */
+    .success-view {
+      display: none;
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    .success-view.active {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .success-view h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .success-view .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      text-align: right;
+      margin-bottom: 22px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.86rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .summary-value {
+      color: var(--text-primary);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      border-color: var(--brand);
+    }
+
+    .footer-note {
+      padding: 14px 32px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .top-bar,
+      .card-body,
+      .footer-note {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .heading-block h1 {
+        font-size: 1.32rem;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="header">
-      <h1>تسجيل البيانات</h1>
-      <p>يرجى إدخال بياناتك بدقة لإتمام عملية التسجيل.</p>
+  <main class="shell">
+    <div class="top-bar">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>بوابة التسجيل</span>
+      </div>
+      <div class="steps" aria-label="خطوات التسجيل">
+        <span id="step1" class="step-pill active">1. البيانات</span>
+        <span id="step2" class="step-pill">2. التأكيد</span>
+      </div>
     </div>
 
-    <form id="registrationForm">
-      <div class="field">
-        <label for="fullName">الاسم الكامل</label>
-        <input type="text" id="fullName" required placeholder="أدخل الاسم الكامل" />
+    <div class="card-body">
+      <!-- نموذج التسجيل -->
+      <div id="formSection">
+        <div class="heading-block">
+          <h1>تسجيل البيانات</h1>
+          <p>يرجى تعبئة الحقول التالية بدقة لإرسال بياناتك إلى النظام.</p>
+        </div>
+
+        <form id="registrationForm" class="form-grid" novalidate>
+          <div class="input-group">
+            <label for="fullName">
+              <span>الاسم الكامل</span>
+              <span class="input-hint">مطلوب</span>
+            </label>
+            <input type="text" id="fullName" name="fullName" required placeholder="أدخل الاسم الكامل" autocomplete="name" />
+          </div>
+
+          <div class="input-group">
+            <label for="email">
+              <span>البريد الإلكتروني</span>
+              <span class="input-hint">مطلوب</span>
+            </label>
+            <input type="email" id="email" name="email" required placeholder="name@company.com" dir="ltr" autocomplete="email" />
+          </div>
+
+          <div class="input-group">
+            <label for="nationalId">
+              <span>رقم الهوية</span>
+              <span class="input-hint">10 أرقام</span>
+            </label>
+            <input type="text" id="nationalId" name="nationalId" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10XXXXXXXX" dir="ltr" />
+          </div>
+
+          <div class="input-group">
+            <label for="birthDate">
+              <span>تاريخ الميلاد</span>
+              <span class="input-hint">مطلوب</span>
+            </label>
+            <input type="date" id="birthDate" name="birthDate" required dir="ltr" />
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary">
+            <span class="spinner" id="spinner"></span>
+            <span id="btnText">إرسال البيانات</span>
+          </button>
+        </form>
+
+        <div id="errorBox" class="error-box" role="alert"></div>
       </div>
 
-      <div class="field">
-        <label for="email">البريد الإلكتروني</label>
-        <input type="email" id="email" required placeholder="name@example.com" dir="ltr" />
+      <!-- شاشة تم تسجيلك -->
+      <div id="successSection" class="success-view" aria-live="polite">
+        <div class="success-icon">✓</div>
+        <h2>تم تسجيلك</h2>
+        <p class="subtitle">تم استلام بياناتك بنجاح وإرسالها للمعالجة.</p>
+
+        <div class="summary-card">
+          <div class="summary-row">
+            <span class="summary-label">الاسم الكامل</span>
+            <span class="summary-value" id="sumName">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">البريد الإلكتروني</span>
+            <span class="summary-value" id="sumEmail" dir="ltr">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">رقم الهوية</span>
+            <span class="summary-value" id="sumId" dir="ltr">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">تاريخ الميلاد</span>
+            <span class="summary-value" id="sumBirth" dir="ltr">—</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-outline" onclick="registerAnother()">تسجيل بيانات جديدة</button>
       </div>
+    </div>
 
-      <div class="field">
-        <label for="nationalId">رقم الهوية</label>
-        <input type="text" id="nationalId" required pattern="[0-9]{10}" maxlength="10" placeholder="10 أرقام" dir="ltr" />
-      </div>
-
-      <div class="field">
-        <label for="birthDate">تاريخ الميلاد</label>
-        <input type="date" id="birthDate" required dir="ltr" />
-      </div>
-
-      <button type="submit" class="btn-submit" id="submitBtn">إرسال البيانات</button>
-    </form>
-
-    <div id="statusAlert" class="alert"></div>
-  </div>
+    <div class="footer-note">
+      جميع البيانات تُرسل بشكل مباشر عبر قناة الربط المعتمدة.
+    </div>
+  </main>
 
   <script>
     const WEBHOOK_URL = "https://haiii2.app.n8n.cloud/webhook-test/register-user";
 
+    const formSection = document.getElementById("formSection");
+    const successSection = document.getElementById("successSection");
     const form = document.getElementById("registrationForm");
-    const statusAlert = document.getElementById("statusAlert");
     const submitBtn = document.getElementById("submitBtn");
+    const btnText = document.getElementById("btnText");
+    const errorBox = document.getElementById("errorBox");
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.add("show");
+    }
+
+    function clearError() {
+      errorBox.textContent = "";
+      errorBox.classList.remove("show");
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.classList.toggle("loading", isLoading);
+      btnText.textContent = isLoading ? "جاري الإرسال..." : "إرسال البيانات";
+    }
+
+    function openSuccessScreen(data) {
+      document.getElementById("sumName").textContent = data.name;
+      document.getElementById("sumEmail").textContent = data.email;
+      document.getElementById("sumId").textContent = data.national_id;
+      document.getElementById("sumBirth").textContent = data.birth_date;
+
+      formSection.classList.add("hidden");
+      successSection.classList.add("active");
+
+      step1.classList.remove("active");
+      step1.classList.add("done");
+      step2.classList.add("active");
+    }
+
+    function registerAnother() {
+      form.reset();
+      clearError();
+      successSection.classList.remove("active");
+      formSection.classList.remove("hidden");
+
+      step2.classList.remove("active");
+      step1.classList.remove("done");
+      step1.classList.add("active");
+    }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      clearError();
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "جاري الإرسال...";
-      statusAlert.style.display = "none";
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const nationalId = document.getElementById("nationalId").value.trim();
+      const birthDate = document.getElementById("birthDate").value;
+
+      if (!name) {
+        showError("يرجى إدخال الاسم الكامل.");
+        return;
+      }
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError("يرجى إدخال بريد إلكتروني صحيح.");
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(nationalId)) {
+        showError("رقم الهوية يجب أن يتكون من 10 أرقام.");
+        return;
+      }
+
+      if (!birthDate) {
+        showError("يرجى اختيار تاريخ الميلاد.");
+        return;
+      }
 
       const payload = {
-        name: document.getElementById("fullName").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        national_id: document.getElementById("nationalId").value.trim(),
-        birth_date: document.getElementById("birthDate").value,
+        name,
+        email,
+        national_id: nationalId,
+        birth_date: birthDate,
         submitted_at: new Date().toISOString()
       };
 
+      setLoading(true);
+
       try {
-        const res = await fetch(WEBHOOK_URL, {
+        const response = await fetch(WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
 
-        if (!res.ok) throw new Error();
+        if (!response.ok) {
+          throw new Error("Webhook response not ok");
+        }
 
-        statusAlert.className = "alert success";
-        statusAlert.textContent = "تم تسجيل وإرسال بياناتك بنجاح!";
-        form.reset();
+        openSuccessScreen(payload);
       } catch (_) {
-        statusAlert.className = "alert error";
-        statusAlert.textContent = "حدث خطأ أثناء الإرسال، تأكد من تفعيل الـ Webhook في n8n.";
+        showError("تعذر إرسال البيانات حالياً. تأكد من تفعيل الـ Webhook في n8n.");
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "إرسال البيانات";
+        setLoading(false);
       }
     });
   </script>
