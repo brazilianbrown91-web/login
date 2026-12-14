@@ -1,148 +1,96 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>إعدادات ربط n8n</title>
-    <style>
-        :root {
-            --bg: #ffffff;
-            --surface: #f8fafc;
-            --border: #e2e8f0;
-            --text: #0f172a;
-            --muted: #64748b;
-            --primary: #111827;
-        }
-        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-        .card {
-            width: 100%;
-            max-width: 480px;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-        }
-        h1 { font-size: 1.3rem; margin: 0 0 8px; }
-        p { color: var(--muted); font-size: 0.88rem; margin: 0 0 20px; }
-        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            margin-bottom: 16px;
-            background: var(--surface);
-            font-size: 0.9rem;
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .result-box {
-            margin-top: 20px;
-            padding: 14px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            display: none;
-        }
-        .result-box code {
-            display: block;
-            word-break: break-all;
-            font-size: 0.8rem;
-            color: #0f172a;
-            margin: 8px 0;
-            direction: ltr;
-        }
-        .copy-btn {
-            background: #e2e8f0;
-            color: #0f172a;
-            margin-top: 6px;
-        }
-        .hidden { display: none; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ربط الويب هوك - n8n</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 28px;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; }
+    p { color: #64748b; font-size: 0.9rem; margin: 0 0 20px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .out {
+      margin-top: 18px;
+      padding: 12px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      display: none;
+      word-break: break-all;
+      font-size: 0.85rem;
+    }
+  </style>
 </head>
 <body>
+  <div class="box">
+    <h1>إعداد رابط الويب هوك (n8n)</h1>
+    <p>أدخل رابط Webhook الخاص بـ n8n لتوليد رابط صفحة المستخدم.</p>
 
-<!-- شاشة التحقق برمز الدخول -->
-<div class="card" id="lockScreen">
-    <h1>منطقة محمية</h1>
-    <p>أدخل رمز الدخول للوصول إلى إعدادات الربط.</p>
-    <input type="password" id="pinInput" placeholder="أدخل الرمز السري" dir="ltr">
-    <button onclick="unlock()">دخول</button>
-</div>
+    <label for="webhookUrl">رابط Webhook</label>
+    <input type="url" id="webhookUrl" placeholder="https://your-n8n-domain/webhook/..." dir="ltr" required />
 
-<!-- لوحة إعداد الويب هوك -->
-<div class="card hidden" id="adminPanel">
-    <h1>ربط Webhook الخاص بـ n8n</h1>
-    <p>الصق رابط الـ Production Webhook لتوليد رابط التسجيل الجاهز.</p>
+    <button type="button" onclick="createUserLink()">حفظ وتوليد رابط المستخدم</button>
 
-    <label for="webhookInput">رابط n8n Webhook URL</label>
-    <input type="url" id="webhookInput" placeholder="https://your-n8n.app/webhook/..." dir="ltr" required>
-
-    <button onclick="generateLink()">حفظ وتوليد رابط التسجيل</button>
-
-    <div class="result-box" id="resultBox">
-        <strong>رابط صفحة التسجيل الجاهز للمشاركة:</strong>
-        <code id="generatedUrl"></code>
-        <button class="copy-btn" onclick="copyLink()">نسخ الرابط</button>
+    <div class="out" id="outputBox">
+      <strong>رابط صفحة المستخدم:</strong>
+      <div id="userLinkText" style="margin-top:6px;" dir="ltr"></div>
     </div>
-</div>
+  </div>
 
-<script>
-    // غيّر هذا الرمز إلى الرمز السري الذي تريده
-    const SECRET_PIN = "2026";
+  <script>
+    const saved = localStorage.getItem('n8n_target_webhook');
+    if (saved) document.getElementById('webhookUrl').value = saved;
 
-    function unlock() {
-        const input = document.getElementById('pinInput').value;
-        if (input === SECRET_PIN) {
-            document.getElementById('lockScreen').classList.add('hidden');
-            document.getElementById('adminPanel').classList.remove('hidden');
-            const saved = localStorage.getItem('n8n_webhook_url');
-            if (saved) document.getElementById('webhookInput').value = saved;
-        } else {
-            alert('الرمز غير صحيح');
-        }
+    function createUserLink() {
+      const url = document.getElementById('webhookUrl').value.trim();
+      if (!url) return alert('يرجى إدخال رابط الويب هوك');
+
+      localStorage.setItem('n8n_target_webhook', url);
+
+      const encoded = btoa(unescape(encodeURIComponent(url)));
+      const folder = window.location.href.substring(0, window.location.href.lastIndexOf('/'));
+      const link = `${folder}/register.html?w=${encoded}`;
+
+      document.getElementById('userLinkText').textContent = link;
+      document.getElementById('outputBox').style.display = 'block';
     }
-
-    function generateLink() {
-        const url = document.getElementById('webhookInput').value.trim();
-        if (!url) return alert('يرجى إدخال رابط صحيح');
-
-        // حفظ محلي في متصفحك
-        localStorage.setItem('n8n_webhook_url', url);
-
-        // تشفير الرابط داخل رابط صفحة التسجيل ليعمل عند أي زائر
-        const encoded = btoa(url);
-        const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/'));
-        const finalUrl = `${baseUrl}/register.html?cfg=${encoded}`;
-
-        document.getElementById('generatedUrl').textContent = finalUrl;
-        document.getElementById('resultBox').style.display = 'block';
-    }
-
-    function copyLink() {
-        const text = document.getElementById('generatedUrl').textContent;
-        navigator.clipboard.writeText(text);
-        alert('تم نسخ الرابط!');
-    }
-</script>
-
+  </script>
 </body>
 </html>
